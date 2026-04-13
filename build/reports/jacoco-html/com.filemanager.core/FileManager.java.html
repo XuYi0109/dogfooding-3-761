@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FileManager.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.filemanager.core</a> &gt; <span class="el_source">FileManager.java</span></div><h1>FileManager.java</h1><pre class="source lang-java linenums">package com.filemanager.core;
+
+import com.filemanager.model.FileInfo;
+
+import java.io.IOException;
+import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * 文件管理器类
+ * 提供文件操作的核心功能
+ */
+<span class="fc" id="L19">public class FileManager {</span>
+    
+    /**
+     * 列出指定目录下的所有文件和目录
+     */
+    public List&lt;FileInfo&gt; listFiles(String directoryPath) throws IOException {
+<span class="fc" id="L25">        Path path = Paths.get(directoryPath);</span>
+        
+<span class="fc bfc" id="L27" title="All 2 branches covered.">        if (!Files.exists(path)) {</span>
+<span class="fc" id="L28">            throw new IllegalArgumentException(&quot;目录不存在: &quot; + directoryPath);</span>
+        }
+        
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (!Files.isDirectory(path)) {</span>
+<span class="fc" id="L32">            throw new IllegalArgumentException(&quot;路径不是目录: &quot; + directoryPath);</span>
+        }
+        
+<span class="fc" id="L35">        List&lt;FileInfo&gt; fileList = new ArrayList&lt;&gt;();</span>
+        
+<span class="fc" id="L37">        try (DirectoryStream&lt;Path&gt; stream = Files.newDirectoryStream(path)) {</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">            for (Path filePath : stream) {</span>
+<span class="fc" id="L39">                fileList.add(createFileInfo(filePath));</span>
+<span class="fc" id="L40">            }</span>
+        }
+        
+<span class="fc" id="L43">        return fileList;</span>
+    }
+    
+    /**
+     * 获取文件详细信息
+     */
+    public FileInfo getFileInfo(String filePath) throws IOException {
+<span class="fc" id="L50">        Path path = Paths.get(filePath);</span>
+        
+<span class="fc bfc" id="L52" title="All 2 branches covered.">        if (!Files.exists(path)) {</span>
+<span class="fc" id="L53">            throw new IllegalArgumentException(&quot;文件不存在: &quot; + filePath);</span>
+        }
+        
+<span class="fc" id="L56">        return createFileInfo(path);</span>
+    }
+    
+    /**
+     * 复制文件
+     */
+    public void copyFile(String sourcePath, String targetPath) throws IOException {
+<span class="fc" id="L63">        Path source = Paths.get(sourcePath);</span>
+<span class="fc" id="L64">        Path target = Paths.get(targetPath);</span>
+        
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        if (!Files.exists(source)) {</span>
+<span class="fc" id="L67">            throw new IllegalArgumentException(&quot;源文件不存在: &quot; + sourcePath);</span>
+        }
+        
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (Files.isDirectory(source)) {</span>
+<span class="fc" id="L71">            throw new IllegalArgumentException(&quot;不支持复制目录: &quot; + sourcePath);</span>
+        }
+        
+<span class="fc bfc" id="L74" title="All 4 branches covered.">        if (Files.exists(target) &amp;&amp; Files.isDirectory(target)) {</span>
+<span class="fc" id="L75">            target = target.resolve(source.getFileName());</span>
+        }
+        
+<span class="fc" id="L78">        Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="fc" id="L79">    }</span>
+    
+    /**
+     * 移动文件
+     */
+    public void moveFile(String sourcePath, String targetPath) throws IOException {
+<span class="fc" id="L85">        Path source = Paths.get(sourcePath);</span>
+<span class="fc" id="L86">        Path target = Paths.get(targetPath);</span>
+        
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        if (!Files.exists(source)) {</span>
+<span class="fc" id="L89">            throw new IllegalArgumentException(&quot;源文件不存在: &quot; + sourcePath);</span>
+        }
+        
+<span class="pc bpc" id="L92" title="1 of 4 branches missed.">        if (Files.exists(target) &amp;&amp; Files.isDirectory(target)) {</span>
+<span class="fc" id="L93">            target = target.resolve(source.getFileName());</span>
+        }
+        
+<span class="fc" id="L96">        Files.move(source, target, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="fc" id="L97">    }</span>
+    
+    /**
+     * 删除文件
+     */
+    public void deleteFile(String filePath) throws IOException {
+<span class="fc" id="L103">        Path path = Paths.get(filePath);</span>
+        
+<span class="fc bfc" id="L105" title="All 2 branches covered.">        if (!Files.exists(path)) {</span>
+<span class="fc" id="L106">            throw new IllegalArgumentException(&quot;文件不存在: &quot; + filePath);</span>
+        }
+        
+<span class="fc bfc" id="L109" title="All 2 branches covered.">        if (Files.isDirectory(path)) {</span>
+<span class="fc" id="L110">            throw new IllegalArgumentException(&quot;不支持删除目录，请使用专门的目录删除方法: &quot; + filePath);</span>
+        }
+        
+<span class="fc" id="L113">        Files.delete(path);</span>
+<span class="fc" id="L114">    }</span>
+    
+    /**
+     * 创建目录
+     */
+    public void createDirectory(String directoryPath) throws IOException {
+<span class="fc" id="L120">        Path path = Paths.get(directoryPath);</span>
+        
+<span class="fc bfc" id="L122" title="All 2 branches covered.">        if (Files.exists(path)) {</span>
+<span class="fc" id="L123">            throw new IllegalArgumentException(&quot;目录已存在: &quot; + directoryPath);</span>
+        }
+        
+<span class="fc" id="L126">        Files.createDirectories(path);</span>
+<span class="fc" id="L127">    }</span>
+    
+    /**
+     * 创建文件信息对象
+     */
+    private FileInfo createFileInfo(Path path) throws IOException {
+<span class="fc" id="L133">        BasicFileAttributes attrs = Files.readAttributes(path, BasicFileAttributes.class);</span>
+        
+<span class="fc" id="L135">        String name = path.getFileName().toString();</span>
+<span class="fc bfc" id="L136" title="All 2 branches covered.">        String type = Files.isDirectory(path) ? &quot;目录&quot; : &quot;文件&quot;;</span>
+<span class="fc" id="L137">        long size = attrs.size();</span>
+<span class="fc" id="L138">        long modifiedTime = attrs.lastModifiedTime().toMillis();</span>
+<span class="fc" id="L139">        boolean readable = Files.isReadable(path);</span>
+<span class="fc" id="L140">        boolean writable = Files.isWritable(path);</span>
+<span class="fc" id="L141">        boolean executable = Files.isExecutable(path);</span>
+        
+<span class="fc" id="L143">        return new FileInfo(name, path.toString(), type, size, modifiedTime, readable, writable, executable);</span>
+    }
+    
+    /**
+     * 获取当前工作目录
+     */
+    public String getCurrentWorkingDirectory() {
+<span class="fc" id="L150">        return Paths.get(&quot;.&quot;).toAbsolutePath().normalize().toString();</span>
+    }
+    
+    /**
+     * 检查文件是否存在
+     */
+    public boolean fileExists(String filePath) {
+<span class="fc" id="L157">        return Files.exists(Paths.get(filePath));</span>
+    }
+    
+    /**
+     * 获取文件大小（字节）
+     */
+    public long getFileSize(String filePath) throws IOException {
+<span class="fc" id="L164">        Path path = Paths.get(filePath);</span>
+<span class="fc bfc" id="L165" title="All 4 branches covered.">        if (!Files.exists(path) || Files.isDirectory(path)) {</span>
+<span class="fc" id="L166">            return 0;</span>
+        }
+<span class="fc" id="L168">        return Files.size(path);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

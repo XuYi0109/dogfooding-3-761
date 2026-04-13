@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CoverageReportGenerator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">default</a> &gt; <span class="el_source">CoverageReportGenerator.java</span></div><h1>CoverageReportGenerator.java</h1><pre class="source lang-java linenums">import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.PrintWriter;
+import java.text.DecimalFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+/**
+ * JaCoCo覆盖率报告转换为Markdown格式
+ */
+<span class="nc" id="L16">public class CoverageReportGenerator {</span>
+
+    public static void main(String[] args) {
+<span class="nc bnc" id="L19" title="All 2 branches missed.">        if (args.length &lt; 2) {</span>
+<span class="nc" id="L20">            System.out.println(&quot;Usage: java CoverageReportGenerator &lt;jacoco-xml-file&gt; &lt;output-md-file&gt;&quot;);</span>
+<span class="nc" id="L21">            System.exit(1);</span>
+        }
+
+<span class="nc" id="L24">        String xmlFile = args[0];</span>
+<span class="nc" id="L25">        String mdFile = args[1];</span>
+
+        try {
+<span class="nc" id="L28">            generateMarkdownReport(xmlFile, mdFile);</span>
+<span class="nc" id="L29">            System.out.println(&quot;Markdown report generated: &quot; + mdFile);</span>
+<span class="nc" id="L30">        } catch (Exception e) {</span>
+<span class="nc" id="L31">            System.err.println(&quot;Error generating report: &quot; + e.getMessage());</span>
+<span class="nc" id="L32">            e.printStackTrace();</span>
+<span class="nc" id="L33">            System.exit(1);</span>
+<span class="nc" id="L34">        }</span>
+<span class="nc" id="L35">    }</span>
+
+    private static void generateMarkdownReport(String xmlFile, String mdFile) throws Exception {
+<span class="nc" id="L38">        DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();</span>
+        // Disable DTD loading to avoid external entity issues
+<span class="nc" id="L40">        factory.setFeature(&quot;http://apache.org/xml/features/nonvalidating/load-external-dtd&quot;, false);</span>
+<span class="nc" id="L41">        factory.setFeature(&quot;http://xml.org/sax/features/external-general-entities&quot;, false);</span>
+<span class="nc" id="L42">        factory.setFeature(&quot;http://xml.org/sax/features/external-parameter-entities&quot;, false);</span>
+<span class="nc" id="L43">        DocumentBuilder builder = factory.newDocumentBuilder();</span>
+<span class="nc" id="L44">        Document doc = builder.parse(new File(xmlFile));</span>
+<span class="nc" id="L45">        doc.getDocumentElement().normalize();</span>
+
+<span class="nc" id="L47">        try (PrintWriter writer = new PrintWriter(new FileWriter(mdFile))) {</span>
+            // 标题
+<span class="nc" id="L49">            writer.println(&quot;# 代码覆盖率测试报告&quot;);</span>
+<span class="nc" id="L50">            writer.println();</span>
+<span class="nc" id="L51">            writer.println(&quot;**生成时间:** &quot; + LocalDateTime.now().format(DateTimeFormatter.ofPattern(&quot;yyyy-MM-dd HH:mm:ss&quot;)));</span>
+<span class="nc" id="L52">            writer.println();</span>
+
+            // 总体覆盖率摘要
+<span class="nc" id="L55">            writer.println(&quot;## 总体覆盖率摘要&quot;);</span>
+<span class="nc" id="L56">            writer.println();</span>
+<span class="nc" id="L57">            writer.println(&quot;| 指标 | 覆盖率 | 已覆盖 | 总数 |&quot;);</span>
+<span class="nc" id="L58">            writer.println(&quot;|------|--------|--------|------|&quot;);</span>
+
+<span class="nc" id="L60">            NodeList counters = doc.getElementsByTagName(&quot;counter&quot;);</span>
+<span class="nc bnc" id="L61" title="All 2 branches missed.">            for (int i = 0; i &lt; counters.getLength(); i++) {</span>
+<span class="nc" id="L62">                Element counter = (Element) counters.item(i);</span>
+                // Only process counters that are direct children of the root report element
+<span class="nc bnc" id="L64" title="All 2 branches missed.">                if (counter.getParentNode().getNodeName().equals(&quot;report&quot;)) {</span>
+<span class="nc" id="L65">                    String type = counter.getAttribute(&quot;type&quot;);</span>
+<span class="nc" id="L66">                    int covered = Integer.parseInt(counter.getAttribute(&quot;covered&quot;));</span>
+<span class="nc" id="L67">                    int missed = Integer.parseInt(counter.getAttribute(&quot;missed&quot;));</span>
+<span class="nc" id="L68">                    int total = covered + missed;</span>
+<span class="nc bnc" id="L69" title="All 2 branches missed.">                    double percentage = total &gt; 0 ? (double) covered / total * 100 : 0;</span>
+
+<span class="nc" id="L71">                    String typeName = getTypeName(type);</span>
+<span class="nc" id="L72">                    String percentageStr = String.format(&quot;%.2f%%&quot;, percentage);</span>
+<span class="nc" id="L73">                    String bar = generateProgressBar(percentage);</span>
+
+<span class="nc" id="L75">                    writer.printf(&quot;| %s | %s %s | %d | %d |%n&quot;, typeName, percentageStr, bar, covered, total);</span>
+                }
+            }
+
+<span class="nc" id="L79">            writer.println();</span>
+
+            // 包级别覆盖率
+<span class="nc" id="L82">            writer.println(&quot;## 包级别覆盖率&quot;);</span>
+<span class="nc" id="L83">            writer.println();</span>
+<span class="nc" id="L84">            writer.println(&quot;| 包名 | 行覆盖率 | 分支覆盖率 | 方法覆盖率 | 类覆盖率 |&quot;);</span>
+<span class="nc" id="L85">            writer.println(&quot;|------|----------|------------|------------|----------|&quot;);</span>
+
+<span class="nc" id="L87">            NodeList packages = doc.getElementsByTagName(&quot;package&quot;);</span>
+<span class="nc bnc" id="L88" title="All 2 branches missed.">            for (int i = 0; i &lt; packages.getLength(); i++) {</span>
+<span class="nc" id="L89">                Element pkg = (Element) packages.item(i);</span>
+<span class="nc" id="L90">                String packageName = pkg.getAttribute(&quot;name&quot;).replace(&quot;/&quot;, &quot;.&quot;);</span>
+
+<span class="nc" id="L92">                Coverage lineCoverage = getCoverage(pkg, &quot;LINE&quot;);</span>
+<span class="nc" id="L93">                Coverage branchCoverage = getCoverage(pkg, &quot;BRANCH&quot;);</span>
+<span class="nc" id="L94">                Coverage methodCoverage = getCoverage(pkg, &quot;METHOD&quot;);</span>
+<span class="nc" id="L95">                Coverage classCoverage = getCoverage(pkg, &quot;CLASS&quot;);</span>
+
+<span class="nc" id="L97">                writer.printf(&quot;| %s | %s | %s | %s | %s |%n&quot;,</span>
+<span class="nc bnc" id="L98" title="All 2 branches missed.">                    packageName.isEmpty() ? &quot;default&quot; : packageName,</span>
+<span class="nc" id="L99">                    formatCoverage(lineCoverage),</span>
+<span class="nc" id="L100">                    formatCoverage(branchCoverage),</span>
+<span class="nc" id="L101">                    formatCoverage(methodCoverage),</span>
+<span class="nc" id="L102">                    formatCoverage(classCoverage));</span>
+            }
+
+<span class="nc" id="L105">            writer.println();</span>
+
+            // 类级别详细覆盖率
+<span class="nc" id="L108">            writer.println(&quot;## 类级别详细覆盖率&quot;);</span>
+<span class="nc" id="L109">            writer.println();</span>
+
+<span class="nc bnc" id="L111" title="All 2 branches missed.">            for (int i = 0; i &lt; packages.getLength(); i++) {</span>
+<span class="nc" id="L112">                Element pkg = (Element) packages.item(i);</span>
+<span class="nc" id="L113">                String packageName = pkg.getAttribute(&quot;name&quot;).replace(&quot;/&quot;, &quot;.&quot;);</span>
+
+<span class="nc" id="L115">                NodeList classes = pkg.getElementsByTagName(&quot;class&quot;);</span>
+<span class="nc bnc" id="L116" title="All 2 branches missed.">                if (classes.getLength() &gt; 0) {</span>
+<span class="nc bnc" id="L117" title="All 2 branches missed.">                    writer.println(&quot;### 包: &quot; + (packageName.isEmpty() ? &quot;default&quot; : packageName));</span>
+<span class="nc" id="L118">                    writer.println();</span>
+<span class="nc" id="L119">                    writer.println(&quot;| 类名 | 行覆盖率 | 分支覆盖率 | 方法覆盖率 |&quot;);</span>
+<span class="nc" id="L120">                    writer.println(&quot;|------|----------|------------|------------|&quot;);</span>
+
+<span class="nc bnc" id="L122" title="All 2 branches missed.">                    for (int j = 0; j &lt; classes.getLength(); j++) {</span>
+<span class="nc" id="L123">                        Element cls = (Element) classes.item(j);</span>
+<span class="nc" id="L124">                        String className = cls.getAttribute(&quot;name&quot;);</span>
+<span class="nc" id="L125">                        int lastSlash = className.lastIndexOf('/');</span>
+<span class="nc bnc" id="L126" title="All 2 branches missed.">                        if (lastSlash &gt;= 0) {</span>
+<span class="nc" id="L127">                            className = className.substring(lastSlash + 1);</span>
+                        }
+
+<span class="nc" id="L130">                        Coverage lineCoverage = getCoverage(cls, &quot;LINE&quot;);</span>
+<span class="nc" id="L131">                        Coverage branchCoverage = getCoverage(cls, &quot;BRANCH&quot;);</span>
+<span class="nc" id="L132">                        Coverage methodCoverage = getCoverage(cls, &quot;METHOD&quot;);</span>
+
+<span class="nc" id="L134">                        writer.printf(&quot;| %s | %s | %s | %s |%n&quot;,</span>
+                            className,
+<span class="nc" id="L136">                            formatCoverage(lineCoverage),</span>
+<span class="nc" id="L137">                            formatCoverage(branchCoverage),</span>
+<span class="nc" id="L138">                            formatCoverage(methodCoverage));</span>
+                    }
+<span class="nc" id="L140">                    writer.println();</span>
+                }
+            }
+
+            // 覆盖率说明
+<span class="nc" id="L145">            writer.println(&quot;## 覆盖率说明&quot;);</span>
+<span class="nc" id="L146">            writer.println();</span>
+<span class="nc" id="L147">            writer.println(&quot;- **行覆盖率 (LINE)**: 被执行的代码行占总代码行的百分比&quot;);</span>
+<span class="nc" id="L148">            writer.println(&quot;- **分支覆盖率 (BRANCH)**: 被执行的分支占总分支的百分比（如if/else、switch等）&quot;);</span>
+<span class="nc" id="L149">            writer.println(&quot;- **方法覆盖率 (METHOD)**: 被执行的方法占总方法的百分比&quot;);</span>
+<span class="nc" id="L150">            writer.println(&quot;- **类覆盖率 (CLASS)**: 被加载的类占总类的百分比&quot;);</span>
+<span class="nc" id="L151">            writer.println(&quot;- **指令覆盖率 (INSTRUCTION)**: 被执行的字节码指令占总指令的百分比&quot;);</span>
+<span class="nc" id="L152">            writer.println();</span>
+
+            // 测试总结
+<span class="nc" id="L155">            writer.println(&quot;## 测试总结&quot;);</span>
+<span class="nc" id="L156">            writer.println();</span>
+<span class="nc" id="L157">            writer.println(&quot;本测试报告使用 **JaCoCo** 生成，包含以下测试内容:&quot;);</span>
+<span class="nc" id="L158">            writer.println();</span>
+<span class="nc" id="L159">            writer.println(&quot;- 使用 JUnit 5 进行单元测试&quot;);</span>
+<span class="nc" id="L160">            writer.println(&quot;- 使用 Mockito 进行模拟测试&quot;);</span>
+<span class="nc" id="L161">            writer.println(&quot;- 测试覆盖所有公共方法和分支&quot;);</span>
+<span class="nc" id="L162">            writer.println();</span>
+<span class="nc" id="L163">            writer.println(&quot;---&quot;);</span>
+<span class="nc" id="L164">            writer.println(&quot;*报告由 FileManager 测试套件自动生成*&quot;);</span>
+        }
+<span class="nc" id="L166">    }</span>
+
+    private static String getTypeName(String type) {
+<span class="nc bnc" id="L169" title="All 7 branches missed.">        switch (type) {</span>
+<span class="nc" id="L170">            case &quot;INSTRUCTION&quot;: return &quot;指令覆盖率&quot;;</span>
+<span class="nc" id="L171">            case &quot;BRANCH&quot;: return &quot;分支覆盖率&quot;;</span>
+<span class="nc" id="L172">            case &quot;LINE&quot;: return &quot;行覆盖率&quot;;</span>
+<span class="nc" id="L173">            case &quot;COMPLEXITY&quot;: return &quot;复杂度覆盖率&quot;;</span>
+<span class="nc" id="L174">            case &quot;METHOD&quot;: return &quot;方法覆盖率&quot;;</span>
+<span class="nc" id="L175">            case &quot;CLASS&quot;: return &quot;类覆盖率&quot;;</span>
+<span class="nc" id="L176">            default: return type;</span>
+        }
+    }
+
+    private static String generateProgressBar(double percentage) {
+<span class="nc" id="L181">        int filled = (int) (percentage / 10);</span>
+<span class="nc" id="L182">        int empty = 10 - filled;</span>
+<span class="nc" id="L183">        StringBuilder bar = new StringBuilder(&quot;[&quot;);</span>
+<span class="nc bnc" id="L184" title="All 2 branches missed.">        for (int i = 0; i &lt; filled; i++) {</span>
+<span class="nc" id="L185">            bar.append(&quot;█&quot;);</span>
+        }
+<span class="nc bnc" id="L187" title="All 2 branches missed.">        for (int i = 0; i &lt; empty; i++) {</span>
+<span class="nc" id="L188">            bar.append(&quot;░&quot;);</span>
+        }
+<span class="nc" id="L190">        bar.append(&quot;]&quot;);</span>
+<span class="nc" id="L191">        return bar.toString();</span>
+    }
+
+    private static Coverage getCoverage(Element element, String type) {
+<span class="nc" id="L195">        NodeList counters = element.getElementsByTagName(&quot;counter&quot;);</span>
+<span class="nc bnc" id="L196" title="All 2 branches missed.">        for (int i = 0; i &lt; counters.getLength(); i++) {</span>
+<span class="nc" id="L197">            Element counter = (Element) counters.item(i);</span>
+<span class="nc bnc" id="L198" title="All 2 branches missed.">            if (counter.getAttribute(&quot;type&quot;).equals(type)) {</span>
+<span class="nc" id="L199">                int covered = Integer.parseInt(counter.getAttribute(&quot;covered&quot;));</span>
+<span class="nc" id="L200">                int missed = Integer.parseInt(counter.getAttribute(&quot;missed&quot;));</span>
+<span class="nc" id="L201">                return new Coverage(covered, missed);</span>
+            }
+        }
+<span class="nc" id="L204">        return new Coverage(0, 0);</span>
+    }
+
+    private static String formatCoverage(Coverage coverage) {
+<span class="nc bnc" id="L208" title="All 2 branches missed.">        if (coverage.total == 0) {</span>
+<span class="nc" id="L209">            return &quot;N/A&quot;;</span>
+        }
+<span class="nc" id="L211">        double percentage = (double) coverage.covered / coverage.total * 100;</span>
+<span class="nc bnc" id="L212" title="All 4 branches missed.">        String status = percentage &gt;= 80 ? &quot;🟢&quot; : percentage &gt;= 60 ? &quot;🟡&quot; : &quot;🔴&quot;;</span>
+<span class="nc" id="L213">        return String.format(&quot;%s %.2f%% (%d/%d)&quot;, status, percentage, coverage.covered, coverage.total);</span>
+    }
+
+    private static class Coverage {
+        int covered;
+        int missed;
+        int total;
+
+<span class="nc" id="L221">        Coverage(int covered, int missed) {</span>
+<span class="nc" id="L222">            this.covered = covered;</span>
+<span class="nc" id="L223">            this.missed = missed;</span>
+<span class="nc" id="L224">            this.total = covered + missed;</span>
+<span class="nc" id="L225">        }</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

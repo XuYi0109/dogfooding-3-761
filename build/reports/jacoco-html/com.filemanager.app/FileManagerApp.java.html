@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FileManagerApp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.filemanager.app</a> &gt; <span class="el_source">FileManagerApp.java</span></div><h1>FileManagerApp.java</h1><pre class="source lang-java linenums">package com.filemanager.app;
+
+import com.filemanager.core.FileManager;
+import com.filemanager.util.CommandParser;
+import com.filemanager.util.Command;
+import com.filemanager.util.CommandType;
+import com.filemanager.model.FileInfo;
+
+import java.util.Scanner;
+
+/**
+ * 文件管理器应用程序主类
+ * 提供命令行界面进行文件操作
+ */
+public class FileManagerApp {
+    private FileManager fileManager;
+    private CommandParser commandParser;
+    private Scanner scanner;
+    
+<span class="fc" id="L20">    public FileManagerApp() {</span>
+<span class="fc" id="L21">        this.fileManager = new FileManager();</span>
+<span class="fc" id="L22">        this.commandParser = new CommandParser();</span>
+<span class="fc" id="L23">        this.scanner = new Scanner(System.in);</span>
+<span class="fc" id="L24">    }</span>
+    
+    /**
+     * 启动应用程序
+     */
+    public void start() {
+<span class="fc" id="L30">        System.out.println(&quot;=== Java 文件管理器 ===&quot;);</span>
+<span class="fc" id="L31">        System.out.println(&quot;可用命令:&quot;);</span>
+<span class="fc" id="L32">        System.out.println(&quot;  list [目录路径] - 列出文件&quot;);</span>
+<span class="fc" id="L33">        System.out.println(&quot;  info &lt;文件路径&gt; - 显示文件信息&quot;);</span>
+<span class="fc" id="L34">        System.out.println(&quot;  copy &lt;源文件&gt; &lt;目标文件&gt; - 复制文件&quot;);</span>
+<span class="fc" id="L35">        System.out.println(&quot;  move &lt;源文件&gt; &lt;目标文件&gt; - 移动文件&quot;);</span>
+<span class="fc" id="L36">        System.out.println(&quot;  delete &lt;文件路径&gt; - 删除文件&quot;);</span>
+<span class="fc" id="L37">        System.out.println(&quot;  mkdir &lt;目录路径&gt; - 创建目录&quot;);</span>
+<span class="fc" id="L38">        System.out.println(&quot;  exit - 退出程序&quot;);</span>
+<span class="fc" id="L39">        System.out.println();</span>
+        
+<span class="fc" id="L41">        boolean running = true;</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        while (running) {</span>
+<span class="fc" id="L43">            System.out.print(&quot;file-manager&gt; &quot;);</span>
+<span class="fc" id="L44">            String input = scanner.nextLine().trim();</span>
+            
+<span class="fc bfc" id="L46" title="All 2 branches covered.">            if (input.isEmpty()) {</span>
+<span class="fc" id="L47">                continue;</span>
+            }
+            
+<span class="fc bfc" id="L50" title="All 2 branches covered.">            if (input.equalsIgnoreCase(&quot;exit&quot;)) {</span>
+<span class="fc" id="L51">                running = false;</span>
+<span class="fc" id="L52">                System.out.println(&quot;感谢使用文件管理器！&quot;);</span>
+<span class="fc" id="L53">                continue;</span>
+            }
+            
+            try {
+<span class="fc" id="L57">                Command command = commandParser.parse(input);</span>
+<span class="fc" id="L58">                executeCommand(command);</span>
+<span class="fc" id="L59">            } catch (IllegalArgumentException e) {</span>
+<span class="fc" id="L60">                System.out.println(&quot;错误: &quot; + e.getMessage());</span>
+<span class="nc" id="L61">            } catch (Exception e) {</span>
+<span class="nc" id="L62">                System.out.println(&quot;执行命令时发生错误: &quot; + e.getMessage());</span>
+<span class="fc" id="L63">            }</span>
+<span class="fc" id="L64">        }</span>
+        
+<span class="fc" id="L66">        scanner.close();</span>
+<span class="fc" id="L67">    }</span>
+    
+    /**
+     * 执行命令
+     */
+    private void executeCommand(Command command) {
+<span class="pc bpc" id="L73" title="1 of 7 branches missed.">        switch (command.getType()) {</span>
+            case LIST:
+<span class="fc" id="L75">                handleListCommand(command);</span>
+<span class="fc" id="L76">                break;</span>
+            case INFO:
+<span class="fc" id="L78">                handleInfoCommand(command);</span>
+<span class="fc" id="L79">                break;</span>
+            case COPY:
+<span class="fc" id="L81">                handleCopyCommand(command);</span>
+<span class="fc" id="L82">                break;</span>
+            case MOVE:
+<span class="fc" id="L84">                handleMoveCommand(command);</span>
+<span class="fc" id="L85">                break;</span>
+            case DELETE:
+<span class="fc" id="L87">                handleDeleteCommand(command);</span>
+<span class="fc" id="L88">                break;</span>
+            case MKDIR:
+<span class="fc" id="L90">                handleMkdirCommand(command);</span>
+<span class="fc" id="L91">                break;</span>
+            default:
+<span class="nc" id="L93">                System.out.println(&quot;未知命令类型&quot;);</span>
+        }
+<span class="fc" id="L95">    }</span>
+    
+    private void handleListCommand(Command command) {
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        String path = command.getArguments().length &gt; 0 ? command.getArguments()[0] : &quot;.&quot;;</span>
+        try {
+<span class="fc" id="L100">            java.util.List&lt;FileInfo&gt; files = fileManager.listFiles(path);</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">            if (files.isEmpty()) {</span>
+<span class="fc" id="L102">                System.out.println(&quot;目录为空&quot;);</span>
+            } else {
+<span class="fc" id="L104">                System.out.printf(&quot;%-20s %-10s %-20s %s%n&quot;, &quot;名称&quot;, &quot;类型&quot;, &quot;大小&quot;, &quot;修改时间&quot;);</span>
+<span class="fc" id="L105">                System.out.println(&quot;-&quot;.repeat(80));</span>
+<span class="fc bfc" id="L106" title="All 2 branches covered.">                for (FileInfo file : files) {</span>
+<span class="fc" id="L107">                    System.out.printf(&quot;%-20s %-10s %-20s %s%n&quot;,</span>
+<span class="fc" id="L108">                            file.getName(),</span>
+<span class="fc" id="L109">                            file.getType(),</span>
+<span class="fc" id="L110">                            file.getFormattedSize(),</span>
+<span class="fc" id="L111">                            file.getFormattedModifiedTime());</span>
+<span class="fc" id="L112">                }</span>
+            }
+<span class="fc" id="L114">        } catch (Exception e) {</span>
+<span class="fc" id="L115">            System.out.println(&quot;列出文件失败: &quot; + e.getMessage());</span>
+<span class="fc" id="L116">        }</span>
+<span class="fc" id="L117">    }</span>
+    
+    private void handleInfoCommand(Command command) {
+<span class="fc bfc" id="L120" title="All 2 branches covered.">        if (command.getArguments().length == 0) {</span>
+<span class="fc" id="L121">            System.out.println(&quot;错误: 请指定文件路径&quot;);</span>
+<span class="fc" id="L122">            return;</span>
+        }
+        
+        try {
+<span class="fc" id="L126">            FileInfo fileInfo = fileManager.getFileInfo(command.getArguments()[0]);</span>
+<span class="fc" id="L127">            System.out.println(&quot;文件信息:&quot;);</span>
+<span class="fc" id="L128">            System.out.println(&quot;  名称: &quot; + fileInfo.getName());</span>
+<span class="fc" id="L129">            System.out.println(&quot;  路径: &quot; + fileInfo.getPath());</span>
+<span class="fc" id="L130">            System.out.println(&quot;  类型: &quot; + fileInfo.getType());</span>
+<span class="fc" id="L131">            System.out.println(&quot;  大小: &quot; + fileInfo.getFormattedSize());</span>
+<span class="fc" id="L132">            System.out.println(&quot;  修改时间: &quot; + fileInfo.getFormattedModifiedTime());</span>
+<span class="fc" id="L133">            System.out.println(&quot;  可读: &quot; + fileInfo.isReadable());</span>
+<span class="fc" id="L134">            System.out.println(&quot;  可写: &quot; + fileInfo.isWritable());</span>
+<span class="fc" id="L135">            System.out.println(&quot;  可执行: &quot; + fileInfo.isExecutable());</span>
+<span class="fc" id="L136">        } catch (Exception e) {</span>
+<span class="fc" id="L137">            System.out.println(&quot;获取文件信息失败: &quot; + e.getMessage());</span>
+<span class="fc" id="L138">        }</span>
+<span class="fc" id="L139">    }</span>
+    
+    private void handleCopyCommand(Command command) {
+<span class="fc bfc" id="L142" title="All 2 branches covered.">        if (command.getArguments().length &lt; 2) {</span>
+<span class="fc" id="L143">            System.out.println(&quot;错误: 请指定源文件和目标文件路径&quot;);</span>
+<span class="fc" id="L144">            return;</span>
+        }
+        
+        try {
+<span class="fc" id="L148">            fileManager.copyFile(command.getArguments()[0], command.getArguments()[1]);</span>
+<span class="fc" id="L149">            System.out.println(&quot;文件复制成功&quot;);</span>
+<span class="fc" id="L150">        } catch (Exception e) {</span>
+<span class="fc" id="L151">            System.out.println(&quot;复制文件失败: &quot; + e.getMessage());</span>
+<span class="fc" id="L152">        }</span>
+<span class="fc" id="L153">    }</span>
+    
+    private void handleMoveCommand(Command command) {
+<span class="fc bfc" id="L156" title="All 2 branches covered.">        if (command.getArguments().length &lt; 2) {</span>
+<span class="fc" id="L157">            System.out.println(&quot;错误: 请指定源文件和目标文件路径&quot;);</span>
+<span class="fc" id="L158">            return;</span>
+        }
+        
+        try {
+<span class="fc" id="L162">            fileManager.moveFile(command.getArguments()[0], command.getArguments()[1]);</span>
+<span class="fc" id="L163">            System.out.println(&quot;文件移动成功&quot;);</span>
+<span class="fc" id="L164">        } catch (Exception e) {</span>
+<span class="fc" id="L165">            System.out.println(&quot;移动文件失败: &quot; + e.getMessage());</span>
+<span class="fc" id="L166">        }</span>
+<span class="fc" id="L167">    }</span>
+    
+    private void handleDeleteCommand(Command command) {
+<span class="fc bfc" id="L170" title="All 2 branches covered.">        if (command.getArguments().length == 0) {</span>
+<span class="fc" id="L171">            System.out.println(&quot;错误: 请指定要删除的文件路径&quot;);</span>
+<span class="fc" id="L172">            return;</span>
+        }
+        
+<span class="fc" id="L175">        System.out.print(&quot;确定要删除文件 '&quot; + command.getArguments()[0] + &quot;' 吗？(y/n): &quot;);</span>
+<span class="fc" id="L176">        String confirmation = scanner.nextLine().trim().toLowerCase();</span>
+        
+<span class="fc bfc" id="L178" title="All 4 branches covered.">        if (confirmation.equals(&quot;y&quot;) || confirmation.equals(&quot;yes&quot;)) {</span>
+            try {
+<span class="fc" id="L180">                fileManager.deleteFile(command.getArguments()[0]);</span>
+<span class="fc" id="L181">                System.out.println(&quot;文件删除成功&quot;);</span>
+<span class="fc" id="L182">            } catch (Exception e) {</span>
+<span class="fc" id="L183">                System.out.println(&quot;删除文件失败: &quot; + e.getMessage());</span>
+<span class="fc" id="L184">            }</span>
+        } else {
+<span class="fc" id="L186">            System.out.println(&quot;删除操作已取消&quot;);</span>
+        }
+<span class="fc" id="L188">    }</span>
+    
+    private void handleMkdirCommand(Command command) {
+<span class="fc bfc" id="L191" title="All 2 branches covered.">        if (command.getArguments().length == 0) {</span>
+<span class="fc" id="L192">            System.out.println(&quot;错误: 请指定要创建的目录路径&quot;);</span>
+<span class="fc" id="L193">            return;</span>
+        }
+        
+        try {
+<span class="fc" id="L197">            fileManager.createDirectory(command.getArguments()[0]);</span>
+<span class="fc" id="L198">            System.out.println(&quot;目录创建成功&quot;);</span>
+<span class="fc" id="L199">        } catch (Exception e) {</span>
+<span class="fc" id="L200">            System.out.println(&quot;创建目录失败: &quot; + e.getMessage());</span>
+<span class="fc" id="L201">        }</span>
+<span class="fc" id="L202">    }</span>
+    
+    /**
+     * 应用程序入口点
+     */
+    public static void main(String[] args) {
+<span class="nc" id="L208">        FileManagerApp app = new FileManagerApp();</span>
+<span class="nc" id="L209">        app.start();</span>
+<span class="nc" id="L210">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

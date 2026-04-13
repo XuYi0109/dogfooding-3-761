@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JUnit Jupiter" tests="117" skipped="0" failures="0" errors="1" time="16.599" hostname="PC-20240204LVXP" timestamp="2026-04-13T20:59:30">
+<properties>
+<property name="file.encoding" value="UTF-8"/>
+<property name="file.separator" value="\"/>
+<property name="java.class.path" value="lib\apiguardian-api.jar;lib\byte-buddy-agent.jar;lib\byte-buddy.jar;lib\jacocoagent.jar;lib\jacococli.jar;lib\junit-jupiter-api.jar;lib\junit-jupiter-engine.jar;lib\junit-jupiter-params.jar;lib\junit-jupiter.jar;lib\junit-platform-commons.jar;lib\junit-platform-console-standalone.jar;lib\junit-platform-engine.jar;lib\junit-platform-launcher.jar;lib\mockito-core.jar;lib\mockito-junit-jupiter.jar;lib\objenesis.jar;lib\opentest4j.jar;build\classes;build\test-classes"/>
+<property name="java.class.version" value="65.0"/>
+<property name="java.home" value="C:\Users\ADMINI~1\AppData\Local\Temp\jdk21\jdk-21"/>
+<property name="java.io.tmpdir" value="C:\Users\ADMINI~1\AppData\Local\Temp\"/>
+<property name="java.library.path" value="C:\Users\ADMINI~1\AppData\Local\Temp\jdk21\jdk-21\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;c:\Users\Administrator\.trae-cn\tools\trae-gopls\current;c:\Users\Administrator\.trae-cn\sdks\workspaces\663fd718\versions\node\current;c:\Users\Administrator\.trae-cn\sdks\versions\node\current;E:\python\Scripts\;E:\python\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;H:\Git\cmd;H:\Git\bin;D:\Java\jdk-26\bin;C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps;;c:\Users\Administrator\.trae-cn\extensions\vscjava.vscode-java-debug-0.58.5-universal\bundled\scripts\noConfigScripts;."/>
+<property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+<property name="java.runtime.version" value="21+35-2513"/>
+<property name="java.specification.name" value="Java Platform API Specification"/>
+<property name="java.specification.vendor" value="Oracle Corporation"/>
+<property name="java.specification.version" value="21"/>
+<property name="java.vendor" value="Oracle Corporation"/>
+<property name="java.vendor.url" value="https://java.oracle.com/"/>
+<property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+<property name="java.version" value="21"/>
+<property name="java.version.date" value="2023-09-19"/>
+<property name="java.vm.compressedOopsMode" value="Zero based"/>
+<property name="java.vm.info" value="mixed mode, sharing"/>
+<property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+<property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+<property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+<property name="java.vm.specification.version" value="21"/>
+<property name="java.vm.vendor" value="Oracle Corporation"/>
+<property name="java.vm.version" value="21+35-2513"/>
+<property name="jdk.debug" value="release"/>
+<property name="line.separator" value="
+"/>
+<property name="native.encoding" value="GBK"/>
+<property name="os.arch" value="amd64"/>
+<property name="os.name" value="Windows 10"/>
+<property name="os.version" value="10.0"/>
+<property name="path.separator" value=";"/>
+<property name="stderr.encoding" value="ms936"/>
+<property name="stdout.encoding" value="GBK"/>
+<property name="sun.arch.data.model" value="64"/>
+<property name="sun.boot.library.path" value="C:\Users\ADMINI~1\AppData\Local\Temp\jdk21\jdk-21\bin"/>
+<property name="sun.cpu.endian" value="little"/>
+<property name="sun.cpu.isalist" value="amd64"/>
+<property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+<property name="sun.java.command" value="org.junit.platform.console.ConsoleLauncher execute --select-package=com.filemanager --reports-dir=build\reports"/>
+<property name="sun.java.launcher" value="SUN_STANDARD"/>
+<property name="sun.jnu.encoding" value="GBK"/>
+<property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+<property name="sun.os.patch.level" value=""/>
+<property name="user.country" value="CN"/>
+<property name="user.dir" value="C:\Users\Administrator\Desktop\作业\dogfooding-3-761\dogfooding-3-761"/>
+<property name="user.home" value="C:\Users\Administrator"/>
+<property name="user.language" value="zh"/>
+<property name="user.name" value="Administrator"/>
+<property name="user.script" value=""/>
+<property name="user.timezone" value="Asia/Shanghai"/>
+<property name="user.variant" value=""/>
+</properties>
+<testcase name="testMoveFileWithNonExistentSource()" classname="com.filemanager.core.FileManagerTest" time="0.198">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testMoveFileWithNonExistentSource()]
+display-name: testMoveFileWithNonExistentSource()
+]]></system-out>
+</testcase>
+<testcase name="testCreateDirectoryWithExistingDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.39">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCreateDirectoryWithExistingDirectory()]
+display-name: testCreateDirectoryWithExistingDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testCopyCommandWithError()" classname="com.filemanager.app.FileManagerAppTest" time="0.202">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testCopyCommandWithError()]
+display-name: testCopyCommandWithError()
+]]></system-out>
+</testcase>
+<testcase name="testParseMoveCommand()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseMoveCommand()]
+display-name: testParseMoveCommand()
+]]></system-out>
+</testcase>
+<testcase name="testMkdirCommand()" classname="com.filemanager.app.FileManagerAppTest" time="0.395">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMkdirCommand()]
+display-name: testMkdirCommand()
+]]></system-out>
+</testcase>
+<testcase name="testListFilesWithNonExistentDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.208">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testListFilesWithNonExistentDirectory()]
+display-name: testListFilesWithNonExistentDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testMoveCommand()" classname="com.filemanager.app.FileManagerAppTest" time="0.215">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMoveCommand()]
+display-name: testMoveCommand()
+]]></system-out>
+</testcase>
+<testcase name="testFileExistsWithNonExistentFile()" classname="com.filemanager.core.FileManagerTest" time="0.199">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testFileExistsWithNonExistentFile()]
+display-name: testFileExistsWithNonExistentFile()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteCommandWithYesConfirmation()" classname="com.filemanager.app.FileManagerAppTest" time="0.212">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testDeleteCommandWithYesConfirmation()]
+display-name: testDeleteCommandWithYesConfirmation()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedModifiedTimeWithCurrentTime()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedModifiedTimeWithCurrentTime()]
+display-name: testGetFormattedModifiedTimeWithCurrentTime()
+]]></system-out>
+</testcase>
+<testcase name="testInvalidCommand()" classname="com.filemanager.app.FileManagerAppTest" time="0.218">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testInvalidCommand()]
+display-name: testInvalidCommand()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteCommandWithoutArguments()" classname="com.filemanager.app.FileManagerAppTest" time="0.2">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testDeleteCommandWithoutArguments()]
+display-name: testDeleteCommandWithoutArguments()
+]]></system-out>
+</testcase>
+<testcase name="testCommandTypeName()" classname="com.filemanager.util.CommandTypeTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTypeTest]/[method:testCommandTypeName()]
+display-name: testCommandTypeName()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteCommandWithConfirmation()" classname="com.filemanager.app.FileManagerAppTest" time="0.243">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testDeleteCommandWithConfirmation()]
+display-name: testDeleteCommandWithConfirmation()
+]]></system-out>
+</testcase>
+<testcase name="testListFilesWithValidDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.218">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testListFilesWithValidDirectory()]
+display-name: testListFilesWithValidDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testInfoCommand()" classname="com.filemanager.app.FileManagerAppTest" time="0.218">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testInfoCommand()]
+display-name: testInfoCommand()
+]]></system-out>
+</testcase>
+<testcase name="testFileExistsWithExistingDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.389">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testFileExistsWithExistingDirectory()]
+display-name: testFileExistsWithExistingDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testGetCurrentWorkingDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.203">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testGetCurrentWorkingDirectory()]
+display-name: testGetCurrentWorkingDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testParseUnknownCommand()" classname="com.filemanager.util.CommandParserTest" time="0.012">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseUnknownCommand()]
+display-name: testParseUnknownCommand()
+]]></system-out>
+</testcase>
+<testcase name="testListCommandDefaultPath()" classname="com.filemanager.app.FileManagerAppTest" time="0.27">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testListCommandDefaultPath()]
+display-name: testListCommandDefaultPath()
+]]></system-out>
+</testcase>
+<testcase name="testCopyFileToExistingTarget()" classname="com.filemanager.core.FileManagerTest" time="0.286">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCopyFileToExistingTarget()]
+display-name: testCopyFileToExistingTarget()
+]]></system-out>
+</testcase>
+<testcase name="testParseEmptyInput()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseEmptyInput()]
+display-name: testParseEmptyInput()
+]]></system-out>
+</testcase>
+<testcase name="testGetFileInfoWithExistingFile()" classname="com.filemanager.core.FileManagerTest" time="0.219">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testGetFileInfoWithExistingFile()]
+display-name: testGetFileInfoWithExistingFile()
+]]></system-out>
+</testcase>
+<testcase name="testMoveFile()" classname="com.filemanager.core.FileManagerTest" time="0.212">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testMoveFile()]
+display-name: testMoveFile()
+]]></system-out>
+</testcase>
+<testcase name="testListCommandWithEmptyDirectory()" classname="com.filemanager.app.FileManagerAppTest" time="0.41">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testListCommandWithEmptyDirectory()]
+display-name: testListCommandWithEmptyDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testConstructor()" classname="com.filemanager.app.FileManagerAppTest" time="0.197">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testConstructor()]
+display-name: testConstructor()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeExactly1024Bytes()" classname="com.filemanager.model.FileInfoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeExactly1024Bytes()]
+display-name: testGetFormattedSizeExactly1024Bytes()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteCommandWithError()" classname="com.filemanager.app.FileManagerAppTest" time="0.204">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testDeleteCommandWithError()]
+display-name: testDeleteCommandWithError()
+]]></system-out>
+</testcase>
+<testcase name="testMultipleCommands()" classname="com.filemanager.app.FileManagerAppTest" time="0.238">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMultipleCommands()]
+display-name: testMultipleCommands()
+]]></system-out>
+</testcase>
+<testcase name="testParseInfoCommand()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseInfoCommand()]
+display-name: testParseInfoCommand()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeExactlyOneGB()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeExactlyOneGB()]
+display-name: testGetFormattedSizeExactlyOneGB()
+]]></system-out>
+</testcase>
+<testcase name="testMoveFileToDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.406">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testMoveFileToDirectory()]
+display-name: testMoveFileToDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeMegabytes()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeMegabytes()]
+display-name: testGetFormattedSizeMegabytes()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteFile()" classname="com.filemanager.core.FileManagerTest" time="0.213">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testDeleteFile()]
+display-name: testDeleteFile()
+]]></system-out>
+</testcase>
+<testcase name="testUnknownCommandType()" classname="com.filemanager.app.FileManagerAppTest" time="0.198">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testUnknownCommandType()]
+display-name: testUnknownCommandType()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteCommandWithCancellation()" classname="com.filemanager.app.FileManagerAppTest" time="0.223">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testDeleteCommandWithCancellation()]
+display-name: testDeleteCommandWithCancellation()
+]]></system-out>
+</testcase>
+<testcase name="testCopyFileToDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.426">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCopyFileToDirectory()]
+display-name: testCopyFileToDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testToString()" classname="com.filemanager.util.CommandTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testToString()]
+display-name: testToString()
+]]></system-out>
+</testcase>
+<testcase name="testIsWritable()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testIsWritable()]
+display-name: testIsWritable()
+]]></system-out>
+</testcase>
+<testcase name="testValidateArgumentsWithEmptyArgsArray()" classname="com.filemanager.util.CommandParserTest" time="0.008">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testValidateArgumentsWithEmptyArgsArray()]
+display-name: testValidateArgumentsWithEmptyArgsArray()
+]]></system-out>
+</testcase>
+<testcase name="testIsReadable()" classname="com.filemanager.model.FileInfoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testIsReadable()]
+display-name: testIsReadable()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteFileWithNonExistentFile()" classname="com.filemanager.core.FileManagerTest" time="0.2">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testDeleteFileWithNonExistentFile()]
+display-name: testDeleteFileWithNonExistentFile()
+]]></system-out>
+</testcase>
+<testcase name="testParseAnotherUnknownCommand()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseAnotherUnknownCommand()]
+display-name: testParseAnotherUnknownCommand()
+]]></system-out>
+</testcase>
+<testcase name="testCreateDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.4">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCreateDirectory()]
+display-name: testCreateDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testListFilesWithMultipleFiles()" classname="com.filemanager.core.FileManagerTest" time="0.438">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testListFilesWithMultipleFiles()]
+display-name: testListFilesWithMultipleFiles()
+]]></system-out>
+</testcase>
+<testcase name="testCopyCommandWithoutEnoughArguments()" classname="com.filemanager.app.FileManagerAppTest" time="0.201">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testCopyCommandWithoutEnoughArguments()]
+display-name: testCopyCommandWithoutEnoughArguments()
+]]></system-out>
+</testcase>
+<testcase name="testListCommand()" classname="com.filemanager.app.FileManagerAppTest" time="0.224">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testListCommand()]
+display-name: testListCommand()
+]]></system-out>
+</testcase>
+<testcase name="testGetSize()" classname="com.filemanager.model.FileInfoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetSize()]
+display-name: testGetSize()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedModifiedTime()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedModifiedTime()]
+display-name: testGetFormattedModifiedTime()
+]]></system-out>
+</testcase>
+<testcase name="testGetFileInfoWithNonExistentFile()" classname="com.filemanager.core.FileManagerTest" time="0.257">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testGetFileInfoWithNonExistentFile()]
+display-name: testGetFileInfoWithNonExistentFile()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeAlmostOneMB()" classname="com.filemanager.model.FileInfoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeAlmostOneMB()]
+display-name: testGetFormattedSizeAlmostOneMB()
+]]></system-out>
+</testcase>
+<testcase name="testParseListCommand()" classname="com.filemanager.util.CommandParserTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseListCommand()]
+display-name: testParseListCommand()
+]]></system-out>
+</testcase>
+<testcase name="testListFilesWithEmptyDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.394">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testListFilesWithEmptyDirectory()]
+display-name: testListFilesWithEmptyDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testGetType()" classname="com.filemanager.util.CommandTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testGetType()]
+display-name: testGetType()
+]]></system-out>
+</testcase>
+<testcase name="testParseListCommandWithPath()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseListCommandWithPath()]
+display-name: testParseListCommandWithPath()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeKilobytes()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeKilobytes()]
+display-name: testGetFormattedSizeKilobytes()
+]]></system-out>
+</testcase>
+<testcase name="testGetName()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetName()]
+display-name: testGetName()
+]]></system-out>
+</testcase>
+<testcase name="testMoveCommandWithError()" classname="com.filemanager.app.FileManagerAppTest" time="0.198">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMoveCommandWithError()]
+display-name: testMoveCommandWithError()
+]]></system-out>
+</testcase>
+<testcase name="testToStringWithDirectory()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testToStringWithDirectory()]
+display-name: testToStringWithDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testToStringWithEmptyArguments()" classname="com.filemanager.util.CommandTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testToStringWithEmptyArguments()]
+display-name: testToStringWithEmptyArguments()
+]]></system-out>
+</testcase>
+<testcase name="testMoveCommandWithoutEnoughArguments()" classname="com.filemanager.app.FileManagerAppTest" time="0.195">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMoveCommandWithoutEnoughArguments()]
+display-name: testMoveCommandWithoutEnoughArguments()
+]]></system-out>
+</testcase>
+<testcase name="testCopyFileWithDirectorySource()" classname="com.filemanager.core.FileManagerTest" time="0.392">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCopyFileWithDirectorySource()]
+display-name: testCopyFileWithDirectorySource()
+]]></system-out>
+</testcase>
+<testcase name="testCopyFileWithNonExistentSource()" classname="com.filemanager.core.FileManagerTest" time="0.195">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCopyFileWithNonExistentSource()]
+display-name: testCopyFileWithNonExistentSource()
+]]></system-out>
+</testcase>
+<testcase name="testValidateArgumentsWithInsufficientArgs()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testValidateArgumentsWithInsufficientArgs()]
+display-name: testValidateArgumentsWithInsufficientArgs()
+]]></system-out>
+</testcase>
+<testcase name="testListFilesPreservesOrder()" classname="com.filemanager.core.FileManagerTest" time="0.27">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testListFilesPreservesOrder()]
+display-name: testListFilesPreservesOrder()
+]]></system-out>
+</testcase>
+<testcase name="testParseMkdirCommand()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseMkdirCommand()]
+display-name: testParseMkdirCommand()
+]]></system-out>
+</testcase>
+<testcase name="testParseCommandWithLeadingAndTrailingSpaces()" classname="com.filemanager.util.CommandParserTest" time="0.001">
+<error message="未知命令: " type="java.lang.IllegalArgumentException"><![CDATA[java.lang.IllegalArgumentException: 未知命令: 
+	at com.filemanager.util.CommandParser.parseCommandType(CommandParser.java:45)
+	at com.filemanager.util.CommandParser.parse(CommandParser.java:23)
+	at com.filemanager.util.CommandParserTest.testParseCommandWithLeadingAndTrailingSpaces(CommandParserTest.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+]]></error>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseCommandWithLeadingAndTrailingSpaces()]
+display-name: testParseCommandWithLeadingAndTrailingSpaces()
+]]></system-out>
+</testcase>
+<testcase name="testGetFileSizeWithExistingFile()" classname="com.filemanager.core.FileManagerTest" time="0.208">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testGetFileSizeWithExistingFile()]
+display-name: testGetFileSizeWithExistingFile()
+]]></system-out>
+</testcase>
+<testcase name="testGetFileSizeWithNonExistentFile()" classname="com.filemanager.core.FileManagerTest" time="0.196">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testGetFileSizeWithNonExistentFile()]
+display-name: testGetFileSizeWithNonExistentFile()
+]]></system-out>
+</testcase>
+<testcase name="testStartWithExitCommand()" classname="com.filemanager.app.FileManagerAppTest" time="0.195">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testStartWithExitCommand()]
+display-name: testStartWithExitCommand()
+]]></system-out>
+</testcase>
+<testcase name="testAllPermissionCombinations()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testAllPermissionCombinations()]
+display-name: testAllPermissionCombinations()
+]]></system-out>
+</testcase>
+<testcase name="testCreateFileInfoWithAllAttributes()" classname="com.filemanager.core.FileManagerTest" time="0.219">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCreateFileInfoWithAllAttributes()]
+display-name: testCreateFileInfoWithAllAttributes()
+]]></system-out>
+</testcase>
+<testcase name="testCopyCommand()" classname="com.filemanager.app.FileManagerAppTest" time="0.236">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testCopyCommand()]
+display-name: testCopyCommand()
+]]></system-out>
+</testcase>
+<testcase name="testConstructorWithNullArguments()" classname="com.filemanager.util.CommandTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testConstructorWithNullArguments()]
+display-name: testConstructorWithNullArguments()
+]]></system-out>
+</testcase>
+<testcase name="testParseCommandWithMultipleSpaces()" classname="com.filemanager.util.CommandParserTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseCommandWithMultipleSpaces()]
+display-name: testParseCommandWithMultipleSpaces()
+]]></system-out>
+</testcase>
+<testcase name="testConstructorWithEmptyArguments()" classname="com.filemanager.util.CommandTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testConstructorWithEmptyArguments()]
+display-name: testConstructorWithEmptyArguments()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeZero()" classname="com.filemanager.model.FileInfoTest" time="0.002">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeZero()]
+display-name: testGetFormattedSizeZero()
+]]></system-out>
+</testcase>
+<testcase name="testCopyFile()" classname="com.filemanager.core.FileManagerTest" time="0.231">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCopyFile()]
+display-name: testCopyFile()
+]]></system-out>
+</testcase>
+<testcase name="testCommandParserException()" classname="com.filemanager.app.FileManagerAppTest" time="0.196">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testCommandParserException()]
+display-name: testCommandParserException()
+]]></system-out>
+</testcase>
+<testcase name="testMkdirCommandWithoutArguments()" classname="com.filemanager.app.FileManagerAppTest" time="0.195">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMkdirCommandWithoutArguments()]
+display-name: testMkdirCommandWithoutArguments()
+]]></system-out>
+</testcase>
+<testcase name="testGetModifiedTime()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetModifiedTime()]
+display-name: testGetModifiedTime()
+]]></system-out>
+</testcase>
+<testcase name="testParseCopyCommand()" classname="com.filemanager.util.CommandParserTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseCopyCommand()]
+display-name: testParseCopyCommand()
+]]></system-out>
+</testcase>
+<testcase name="testIsExecutable()" classname="com.filemanager.model.FileInfoTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testIsExecutable()]
+display-name: testIsExecutable()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeExactlyOneKB()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeExactlyOneKB()]
+display-name: testGetFormattedSizeExactlyOneKB()
+]]></system-out>
+</testcase>
+<testcase name="testFileExistsWithExistingFile()" classname="com.filemanager.core.FileManagerTest" time="0.214">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testFileExistsWithExistingFile()]
+display-name: testFileExistsWithExistingFile()
+]]></system-out>
+</testcase>
+<testcase name="testCommandTypeValueOf()" classname="com.filemanager.util.CommandTypeTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTypeTest]/[method:testCommandTypeValueOf()]
+display-name: testCommandTypeValueOf()
+]]></system-out>
+</testcase>
+<testcase name="testMkdirCommandWithError()" classname="com.filemanager.app.FileManagerAppTest" time="0.2">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMkdirCommandWithError()]
+display-name: testMkdirCommandWithError()
+]]></system-out>
+</testcase>
+<testcase name="testToStringWithNullArgumentsHandled()" classname="com.filemanager.util.CommandTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testToStringWithNullArgumentsHandled()]
+display-name: testToStringWithNullArgumentsHandled()
+]]></system-out>
+</testcase>
+<testcase name="testListCommandWithError()" classname="com.filemanager.app.FileManagerAppTest" time="0.195">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testListCommandWithError()]
+display-name: testListCommandWithError()
+]]></system-out>
+</testcase>
+<testcase name="testValidateArgumentsWithSufficientArgs()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testValidateArgumentsWithSufficientArgs()]
+display-name: testValidateArgumentsWithSufficientArgs()
+]]></system-out>
+</testcase>
+<testcase name="testListFilesWithFileInsteadOfDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.218">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testListFilesWithFileInsteadOfDirectory()]
+display-name: testListFilesWithFileInsteadOfDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testConstructorWithValidArguments()" classname="com.filemanager.util.CommandTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testConstructorWithValidArguments()]
+display-name: testConstructorWithValidArguments()
+]]></system-out>
+</testcase>
+<testcase name="testStartWithEmptyInput()" classname="com.filemanager.app.FileManagerAppTest" time="0.782">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testStartWithEmptyInput()]
+display-name: testStartWithEmptyInput()
+]]></system-out>
+</testcase>
+<testcase name="testToString()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testToString()]
+display-name: testToString()
+]]></system-out>
+</testcase>
+<testcase name="testConstructor()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testConstructor()]
+display-name: testConstructor()
+]]></system-out>
+</testcase>
+<testcase name="testDeleteFileWithDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.396">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testDeleteFileWithDirectory()]
+display-name: testDeleteFileWithDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testMainMethod()" classname="com.filemanager.app.FileManagerAppTest" time="0.199">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testMainMethod()]
+display-name: testMainMethod()
+]]></system-out>
+</testcase>
+<testcase name="testGetFileInfoWithExistingDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.399">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testGetFileInfoWithExistingDirectory()]
+display-name: testGetFileInfoWithExistingDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testValidateArgumentsWithZeroArgs()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testValidateArgumentsWithZeroArgs()]
+display-name: testValidateArgumentsWithZeroArgs()
+]]></system-out>
+</testcase>
+<testcase name="testCommandTypeOrdinal()" classname="com.filemanager.util.CommandTypeTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTypeTest]/[method:testCommandTypeOrdinal()]
+display-name: testCommandTypeOrdinal()
+]]></system-out>
+</testcase>
+<testcase name="testCommandTypeValues()" classname="com.filemanager.util.CommandTypeTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTypeTest]/[method:testCommandTypeValues()]
+display-name: testCommandTypeValues()
+]]></system-out>
+</testcase>
+<testcase name="testInfoCommandWithoutArguments()" classname="com.filemanager.app.FileManagerAppTest" time="0.192">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testInfoCommandWithoutArguments()]
+display-name: testInfoCommandWithoutArguments()
+]]></system-out>
+</testcase>
+<testcase name="testGetArguments()" classname="com.filemanager.util.CommandTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandTest]/[method:testGetArguments()]
+display-name: testGetArguments()
+]]></system-out>
+</testcase>
+<testcase name="testGetPath()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetPath()]
+display-name: testGetPath()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeBytes()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeBytes()]
+display-name: testGetFormattedSizeBytes()
+]]></system-out>
+</testcase>
+<testcase name="testCreateDirectoryWithNestedPath()" classname="com.filemanager.core.FileManagerTest" time="0.782">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testCreateDirectoryWithNestedPath()]
+display-name: testCreateDirectoryWithNestedPath()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeGigabytes()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeGigabytes()]
+display-name: testGetFormattedSizeGigabytes()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeExactly1023Bytes()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeExactly1023Bytes()]
+display-name: testGetFormattedSizeExactly1023Bytes()
+]]></system-out>
+</testcase>
+<testcase name="testValidateArgumentsWithMoreThanExpected()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testValidateArgumentsWithMoreThanExpected()]
+display-name: testValidateArgumentsWithMoreThanExpected()
+]]></system-out>
+</testcase>
+<testcase name="testParseCommandCaseInsensitive()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseCommandCaseInsensitive()]
+display-name: testParseCommandCaseInsensitive()
+]]></system-out>
+</testcase>
+<testcase name="testParseDeleteCommand()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseDeleteCommand()]
+display-name: testParseDeleteCommand()
+]]></system-out>
+</testcase>
+<testcase name="testInfoCommandWithError()" classname="com.filemanager.app.FileManagerAppTest" time="0.198">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.app.FileManagerAppTest]/[method:testInfoCommandWithError()]
+display-name: testInfoCommandWithError()
+]]></system-out>
+</testcase>
+<testcase name="testParseNullInput()" classname="com.filemanager.util.CommandParserTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseNullInput()]
+display-name: testParseNullInput()
+]]></system-out>
+</testcase>
+<testcase name="testGetFileSizeWithDirectory()" classname="com.filemanager.core.FileManagerTest" time="0.414">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.core.FileManagerTest]/[method:testGetFileSizeWithDirectory()]
+display-name: testGetFileSizeWithDirectory()
+]]></system-out>
+</testcase>
+<testcase name="testParseWhitespaceOnlyInput()" classname="com.filemanager.util.CommandParserTest" time="0.001">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.util.CommandParserTest]/[method:testParseWhitespaceOnlyInput()]
+display-name: testParseWhitespaceOnlyInput()
+]]></system-out>
+</testcase>
+<testcase name="testGetType()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetType()]
+display-name: testGetType()
+]]></system-out>
+</testcase>
+<testcase name="testGetFormattedSizeExactlyOneMB()" classname="com.filemanager.model.FileInfoTest" time="0">
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]/[class:com.filemanager.model.FileInfoTest]/[method:testGetFormattedSizeExactlyOneMB()]
+display-name: testGetFormattedSizeExactlyOneMB()
+]]></system-out>
+</testcase>
+<system-out><![CDATA[
+unique-id: [engine:junit-jupiter]
+display-name: JUnit Jupiter
+]]></system-out>
+</testsuite>
