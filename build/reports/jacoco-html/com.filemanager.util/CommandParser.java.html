@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="zh"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CommandParser.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.filemanager.util</a> &gt; <span class="el_source">CommandParser.java</span></div><h1>CommandParser.java</h1><pre class="source lang-java linenums">package com.filemanager.util;
+
+import java.util.Arrays;
+
+/**
+ * 命令解析器类
+ * 负责解析用户输入的命令字符串
+ */
+<span class="fc" id="L9">public class CommandParser {</span>
+    
+    /**
+     * 解析命令字符串
+     */
+    public Command parse(String input) {
+<span class="fc bfc" id="L15" title="All 4 branches covered.">        if (input == null || input.trim().isEmpty()) {</span>
+<span class="fc" id="L16">            throw new IllegalArgumentException(&quot;输入不能为空&quot;);</span>
+        }
+        
+<span class="fc" id="L19">        String[] parts = input.split(&quot;\\s+&quot;);</span>
+<span class="fc" id="L20">        String commandName = parts[0].toLowerCase();</span>
+<span class="fc" id="L21">        String[] arguments = Arrays.copyOfRange(parts, 1, parts.length);</span>
+        
+<span class="fc" id="L23">        CommandType type = parseCommandType(commandName);</span>
+<span class="fc" id="L24">        return new Command(type, arguments);</span>
+    }
+    
+    /**
+     * 解析命令类型
+     */
+    private CommandType parseCommandType(String commandName) {
+<span class="fc bfc" id="L31" title="All 7 branches covered.">        switch (commandName) {</span>
+            case &quot;list&quot;:
+<span class="fc" id="L33">                return CommandType.LIST;</span>
+            case &quot;info&quot;:
+<span class="fc" id="L35">                return CommandType.INFO;</span>
+            case &quot;copy&quot;:
+<span class="fc" id="L37">                return CommandType.COPY;</span>
+            case &quot;move&quot;:
+<span class="fc" id="L39">                return CommandType.MOVE;</span>
+            case &quot;delete&quot;:
+<span class="fc" id="L41">                return CommandType.DELETE;</span>
+            case &quot;mkdir&quot;:
+<span class="fc" id="L43">                return CommandType.MKDIR;</span>
+            default:
+<span class="fc" id="L45">                throw new IllegalArgumentException(&quot;未知命令: &quot; + commandName);</span>
+        }
+    }
+    
+    /**
+     * 验证命令参数数量
+     */
+    public void validateArguments(Command command, int expectedCount) {
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (command.getArguments().length &lt; expectedCount) {</span>
+<span class="fc" id="L54">            throw new IllegalArgumentException(</span>
+<span class="fc" id="L55">                String.format(&quot;命令 '%s' 需要 %d 个参数，但只提供了 %d 个&quot;,</span>
+<span class="fc" id="L56">                    command.getType(), expectedCount, command.getArguments().length));</span>
+        }
+<span class="fc" id="L58">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

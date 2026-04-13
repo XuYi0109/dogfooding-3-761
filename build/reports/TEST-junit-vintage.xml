@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="JUnit Vintage" tests="0" skipped="0" failures="0" errors="0" time="0.002" hostname="PC-20240204LVXP" timestamp="2026-04-13T20:59:30">
+<properties>
+<property name="file.encoding" value="UTF-8"/>
+<property name="file.separator" value="\"/>
+<property name="java.class.path" value="lib\apiguardian-api.jar;lib\byte-buddy-agent.jar;lib\byte-buddy.jar;lib\jacocoagent.jar;lib\jacococli.jar;lib\junit-jupiter-api.jar;lib\junit-jupiter-engine.jar;lib\junit-jupiter-params.jar;lib\junit-jupiter.jar;lib\junit-platform-commons.jar;lib\junit-platform-console-standalone.jar;lib\junit-platform-engine.jar;lib\junit-platform-launcher.jar;lib\mockito-core.jar;lib\mockito-junit-jupiter.jar;lib\objenesis.jar;lib\opentest4j.jar;build\classes;build\test-classes"/>
+<property name="java.class.version" value="65.0"/>
+<property name="java.home" value="C:\Users\ADMINI~1\AppData\Local\Temp\jdk21\jdk-21"/>
+<property name="java.io.tmpdir" value="C:\Users\ADMINI~1\AppData\Local\Temp\"/>
+<property name="java.library.path" value="C:\Users\ADMINI~1\AppData\Local\Temp\jdk21\jdk-21\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;c:\Users\Administrator\.trae-cn\tools\trae-gopls\current;c:\Users\Administrator\.trae-cn\sdks\workspaces\663fd718\versions\node\current;c:\Users\Administrator\.trae-cn\sdks\versions\node\current;E:\python\Scripts\;E:\python\;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;H:\Git\cmd;H:\Git\bin;D:\Java\jdk-26\bin;C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps;;c:\Users\Administrator\.trae-cn\extensions\vscjava.vscode-java-debug-0.58.5-universal\bundled\scripts\noConfigScripts;."/>
+<property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+<property name="java.runtime.version" value="21+35-2513"/>
+<property name="java.specification.name" value="Java Platform API Specification"/>
+<property name="java.specification.vendor" value="Oracle Corporation"/>
+<property name="java.specification.version" value="21"/>
+<property name="java.vendor" value="Oracle Corporation"/>
+<property name="java.vendor.url" value="https://java.oracle.com/"/>
+<property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+<property name="java.version" value="21"/>
+<property name="java.version.date" value="2023-09-19"/>
+<property name="java.vm.compressedOopsMode" value="Zero based"/>
+<property name="java.vm.info" value="mixed mode, sharing"/>
+<property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+<property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+<property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+<property name="java.vm.specification.version" value="21"/>
+<property name="java.vm.vendor" value="Oracle Corporation"/>
+<property name="java.vm.version" value="21+35-2513"/>
+<property name="jdk.debug" value="release"/>
+<property name="line.separator" value="
+"/>
+<property name="native.encoding" value="GBK"/>
+<property name="os.arch" value="amd64"/>
+<property name="os.name" value="Windows 10"/>
+<property name="os.version" value="10.0"/>
+<property name="path.separator" value=";"/>
+<property name="stderr.encoding" value="ms936"/>
+<property name="stdout.encoding" value="GBK"/>
+<property name="sun.arch.data.model" value="64"/>
+<property name="sun.boot.library.path" value="C:\Users\ADMINI~1\AppData\Local\Temp\jdk21\jdk-21\bin"/>
+<property name="sun.cpu.endian" value="little"/>
+<property name="sun.cpu.isalist" value="amd64"/>
+<property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+<property name="sun.java.command" value="org.junit.platform.console.ConsoleLauncher execute --select-package=com.filemanager --reports-dir=build\reports"/>
+<property name="sun.java.launcher" value="SUN_STANDARD"/>
+<property name="sun.jnu.encoding" value="GBK"/>
+<property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+<property name="sun.os.patch.level" value=""/>
+<property name="user.country" value="CN"/>
+<property name="user.dir" value="C:\Users\Administrator\Desktop\作业\dogfooding-3-761\dogfooding-3-761"/>
+<property name="user.home" value="C:\Users\Administrator"/>
+<property name="user.language" value="zh"/>
+<property name="user.name" value="Administrator"/>
+<property name="user.script" value=""/>
+<property name="user.timezone" value="Asia/Shanghai"/>
+<property name="user.variant" value=""/>
+</properties>
+<system-out><![CDATA[
+unique-id: [engine:junit-vintage]
+display-name: JUnit Vintage
+]]></system-out>
+</testsuite>

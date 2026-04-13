@@ -1,0 +1,9 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+JaCoCo Coverage Report,com.filemanager.util,Command,0,36,0,2,0,8,0,5,0,4
+JaCoCo Coverage Report,com.filemanager.util,CommandParser,0,97,0,13,0,21,0,13,0,4
+JaCoCo Coverage Report,com.filemanager.util,CommandType,0,39,0,0,0,7,0,1,0,1
+JaCoCo Coverage Report,default,CoverageReportGenerator.Coverage,14,0,0,0,5,0,1,0,1,0
+JaCoCo Coverage Report,default,CoverageReportGenerator,618,0,43,0,137,0,31,0,7,0
+JaCoCo Coverage Report,com.filemanager.app,FileManagerApp,16,427,1,32,6,121,2,27,1,9
+JaCoCo Coverage Report,com.filemanager.model,FileInfo,0,150,0,6,0,31,0,15,0,12
+JaCoCo Coverage Report,com.filemanager.core,FileManager,0,317,1,33,0,61,1,27,0,11
