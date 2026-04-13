@@ -1,0 +1,7 @@
+com\filemanager\app\FileManagerApp$1.class
+com\filemanager\util\CommandType.class
+com\filemanager\util\CommandParser.class
+com\filemanager\app\FileManagerApp.class
+com\filemanager\util\Command.class
+com\filemanager\core\FileManager.class
+com\filemanager\model\FileInfo.class

@@ -1,0 +1,6 @@
+com\filemanager\model\FileInfoTest.class
+com\filemanager\core\FileManagerTest.class
+com\filemanager\app\FileManagerAppTest.class
+com\filemanager\util\CommandTest.class
+com\filemanager\util\CommandParserTest.class
+com\filemanager\util\CommandTypeTest.class
