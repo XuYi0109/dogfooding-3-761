@@ -23,6 +23,12 @@ public class FileManagerApp {
         this.scanner = new Scanner(System.in);
     }
     
+    public FileManagerApp(FileManager fileManager, CommandParser commandParser, Scanner scanner) {
+        this.fileManager = fileManager;
+        this.commandParser = commandParser;
+        this.scanner = scanner;
+    }
+    
     /**
      * 启动应用程序
      */

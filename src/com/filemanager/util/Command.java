@@ -10,7 +10,7 @@ public class Command {
     
     public Command(CommandType type, String[] arguments) {
         this.type = type;
-        this.arguments = arguments != null ? arguments : new String[0];
+        this.arguments = arguments != null ? arguments.clone() : new String[0];
     }
     
     public CommandType getType() {
